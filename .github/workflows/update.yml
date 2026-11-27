@@ -1,0 +1,34 @@
+name: Update DShield MikroTik list
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # щодня о 04:30 UTC (DShield оновлює список близько 03:00 UTC)
+  workflow_dispatch:        # ручний запуск з вкладки Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download block.txt
+        run: curl -fsSL --retry 3 https://feeds.dshield.org/block.txt -o block.txt
+
+      - name: Convert to .rsc
+        run: python3 scripts/convert.py block.txt dshield-block.rsc
+
+      - name: Commit if changed
+        run: |
+          rm -f block.txt
+          if [ -n "$(git status --porcelain dshield-block.rsc)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dshield-block.rsc
+            git commit -m "Update DShield list $(date -u +%F)"
+            git push
+          else
+            echo "No changes"
+          fi
