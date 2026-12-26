@@ -2,7 +2,6 @@
 # Source: https://feeds.dshield.org/block.txt
 /ip firewall address-list remove [find list="dshield-block"]
 /ip firewall address-list
-add list=dshield-block address=100.29.192.0/24 comment="AMAZON-AES US"
 add list=dshield-block address=147.185.132.0/24 comment="GOOGLE-CLOUD-PLATFORM US"
 add list=dshield-block address=151.243.11.0/24 comment="RASANA IR"
 add list=dshield-block address=172.110.223.0/24 comment="DShield"
@@ -14,11 +13,12 @@ add list=dshield-block address=198.235.24.0/24 comment="GOOGLE-CLOUD-PLATFORM US
 add list=dshield-block address=199.165.159.0/24 comment="DShield"
 add list=dshield-block address=205.210.31.0/24 comment="GOOGLE-CLOUD-PLATFORM US"
 add list=dshield-block address=216.180.246.0/24 comment="NTHL US"
-add list=dshield-block address=65.49.1.0/24 comment="HURRICANE US"
-add list=dshield-block address=65.49.20.0/24 comment="HURRICANE US"
+add list=dshield-block address=45.156.128.0/24 comment="AS-BITSIGHT PT"
 add list=dshield-block address=66.132.159.0/24 comment="DShield"
 add list=dshield-block address=66.132.172.0/24 comment="DShield"
+add list=dshield-block address=66.132.186.0/24 comment="DShield"
 add list=dshield-block address=66.132.195.0/24 comment="DShield"
+add list=dshield-block address=69.5.169.0/24 comment="OMNIS US"
 add list=dshield-block address=85.217.140.0/24 comment="NETERRA-AS BG"
 add list=dshield-block address=91.196.152.0/24 comment="ATT-INTERNET4 US"
 add list=dshield-block address=91.230.168.0/24 comment="BHA FR"
